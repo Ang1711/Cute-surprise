@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Something Cute 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      animation: pop 1s ease-in-out;
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 14px 26px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    video {
+      display: none;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 320px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .message {
+      display: none;
+      font-size: 26px;
+      margin-top: 15px;
+      animation: pop 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 id="question">Do you know I found something cute.<br>Want to see it? 😏</h1>
+    <button id="btn" onclick="showCute()">Yes! Show me 💕</button>
+
+    <video id="camera" autoplay playsinline></video>
+    <div class="message" id="message">
+      It’s you ❤️<br>
+      (Yes, YOU 😌)
+    </div>
+  </div>
+
+  <script>
+    function showCute() {
+      document.getElementById("question").innerText = "Look carefully... 👀";
+      document.getElementById("btn").style.display = "none";
+
+      const video = document.getElementById("camera");
+      const message = document.getElementById("message");
+
+      navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user" },
+        audio: false
+      })
+      .then(stream => {
+        video.srcObject = stream;
+        video.style.display = "block";
+
+        setTimeout(() => {
+          message.style.display = "block";
+        }, 1500);
+      })
+      .catch(() => {
+        alert("Please allow camera access ");
+      });
+    }
+  </script>
+
+</body>
+</html>
